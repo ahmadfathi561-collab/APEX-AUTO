@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX AUTO | نظام مركز صيانة سيارات — نموذج تجريبي</title>
+<meta name="description" content="نموذج تجريبي تفاعلي لنظام حجز وإدارة مركز صيانة سيارات ببيانات وهمية، قابل للتخصيص.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('apex_auto_theme_v1');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t;var _b=JSON.parse(localStorage.getItem('apex_auto_branding_v1')||'{}');var _pal={orange:['#ff7a18','#ffb020'],cyan:['#0891b2','#22d3ee'],green:['#059669','#34d399']};if(_pal[_b.accent]){document.documentElement.style.setProperty('--orange',_pal[_b.accent][0]);document.documentElement.style.setProperty('--amber',_pal[_b.accent][1])}}catch(e){}</script>
+<style>
+:root{--bg:#060a11;--bg2:#0a101b;--panel:#0e1624;--panel2:#121d2f;--line:#22314a;--text:#f4f7fb;--muted:#a9b7ca;--orange:#ff7a18;--amber:#ffb020;--cyan:#22d3ee;--green:#34d399;--red:#fb7185;--radius:20px;--shadow:0 24px 70px rgba(0,0,0,.42)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(255,122,24,.18),transparent 60%),radial-gradient(800px 500px at 5% 10%,rgba(34,211,238,.13),transparent 60%),var(--bg);color:var(--text);font-family:Cairo,Tajawal,Tahoma,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1220px,calc(100% - 32px));margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(6,10,17,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{min-height:72px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--amber));color:#161006;font-size:24px;box-shadow:0 10px 30px rgba(255,122,24,.35)}
+.brand small{display:block;color:var(--muted);font-weight:400;letter-spacing:0}.links{display:flex;gap:18px;margin-inline-start:auto;color:#dbe6f3;font-size:14px}.links a:hover{color:var(--amber)}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.22s;background:linear-gradient(135deg,var(--orange),var(--amber));color:#1a1002;box-shadow:0 12px 30px rgba(255,122,24,.25)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.cyan{background:linear-gradient(135deg,#0891b2,var(--cyan));color:#02141a}.btn.green{background:linear-gradient(135deg,#059669,var(--green));color:#02130c}.btn.red{background:rgba(251,113,133,.13);color:#fecdd3;border:1px solid rgba(251,113,133,.35);box-shadow:none}.btn.sm{padding:8px 12px;border-radius:10px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.demo-strip{background:linear-gradient(90deg,rgba(255,122,24,.18),rgba(34,211,238,.14));border-bottom:1px solid var(--line);text-align:center;padding:9px 14px;color:#ffe2c7;font-size:13px}
+.hero{padding:64px 0 44px;position:relative}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#ffd7ae;background:rgba(255,122,24,.12);border:1px solid rgba(255,122,24,.35);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.08;margin:20px 0 16px}.grad{background:linear-gradient(90deg,var(--amber),var(--orange),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:18px;line-height:1.9;max-width:650px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-points{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:9px 12px;border-radius:999px;color:#dbe6f3;font-size:13px}
+.car-card{position:relative;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-radius:30px;padding:22px;box-shadow:var(--shadow);overflow:hidden}.car-card:before{content:"";position:absolute;inset:auto -20% -45% -20%;height:65%;background:radial-gradient(closest-side,rgba(255,122,24,.38),transparent);filter:blur(10px)}
+.car-svg{width:100%;height:auto;position:relative;animation:float 5s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}.live-box{background:rgba(3,7,13,.72);border:1px solid var(--line);border-radius:16px;padding:14px}.live-box b{font-size:22px;display:block}.live-box span{color:var(--muted);font-size:12px}
+.section{padding:54px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section h2{font-size:clamp(28px,4vw,44px);margin:0 0 8px}.section-head p,.muted{color:var(--muted);line-height:1.8}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 16px 45px rgba(0,0,0,.24)}
+.service{transition:.25s;position:relative;overflow:hidden}.service:hover{transform:translateY(-5px);border-color:rgba(255,176,32,.55)}.service .icon{font-size:34px}.service h3{margin:12px 0 8px}.price{color:var(--amber);font-weight:900;font-size:20px}.service p{color:var(--muted);line-height:1.75;min-height:56px}.meta{display:flex;justify-content:space-between;color:#cbd8e8;font-size:13px;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step-num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(34,211,238,.13);color:var(--cyan);font-weight:900;border:1px solid rgba(34,211,238,.4)}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}label{font-size:13px;color:#cbd8e8;font-weight:700}
+input,select,textarea{width:100%;background:#08101c;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 13px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.14)}textarea{min-height:86px;resize:vertical}
+.track-result{margin-top:18px}.status-pill{display:inline-flex;align-self:flex-start;white-space:nowrap;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(34,211,238,.13);color:#a5f3fc;border:1px solid rgba(34,211,238,.35)}.status-pill.orange{background:rgba(255,122,24,.14);color:#fed7aa;border-color:rgba(255,122,24,.4)}.status-pill.green{background:rgba(52,211,153,.13);color:#a7f3d0;border-color:rgba(52,211,153,.4)}.status-pill.red{background:rgba(251,113,133,.13);color:#fecdd3;border-color:rgba(251,113,133,.4)}.status-pill.gray{background:rgba(148,163,184,.13);color:#cbd5e1;border-color:rgba(148,163,184,.35)}
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0}.tstep{text-align:center;color:var(--muted);font-size:11px}.dot{width:28px;height:28px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;background:#162238;border:1px solid var(--line)}.tstep.done{color:#d1fae5}.tstep.done .dot{background:var(--green);color:#022c22;border-color:var(--green)}.tstep.current{color:#ffedd5}.tstep.current .dot{background:var(--orange);color:#1a1002;border-color:var(--orange);box-shadow:0 0 0 6px rgba(255,122,24,.15)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat b{font-size:32px;display:block}.stat span{color:var(--muted)}
+.quote{font-size:17px;line-height:1.9}.stars{color:var(--amber);letter-spacing:2px}
+.cta{border-radius:28px;padding:34px;background:linear-gradient(120deg,rgba(255,122,24,.24),rgba(34,211,238,.16));border:1px solid rgba(255,176,32,.35);display:flex;justify-content:space-between;gap:24px;align-items:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
+/* Admin */
+#adminView{display:none}.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 72px)}.sidebar{background:rgba(8,13,22,.94);border-inline-end:1px solid var(--line);padding:22px 14px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}
+.side-title{color:var(--muted);font-size:12px;padding:4px 12px 12px}.side-btn{width:100%;text-align:right;background:transparent;border:0;color:#dbe6f3;padding:13px 14px;border-radius:13px;margin:3px 0;display:flex;gap:10px;align-items:center}.side-btn:hover,.side-btn.active{background:linear-gradient(90deg,rgba(255,122,24,.22),rgba(34,211,238,.1));color:#fff}
+.admin-main{padding:28px;min-width:0}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.admin-head h2{margin:0;font-size:32px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px}.kpi b{font-size:28px;display:block;margin-top:7px}.kpi span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{width:auto;min-width:180px;flex:1}.toolbar select{flex:0 1 210px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(10,16,27,.72)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:13px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}th{color:#cbd8e8;background:rgba(255,255,255,.035);font-size:13px}tr:hover td{background:rgba(255,255,255,.025)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:38px 16px}.alert{border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.09);border-radius:16px;padding:15px;margin-bottom:10px}.alert.red{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.09)}.alert.green{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;margin:12px 0}.bar{height:13px;background:#162238;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--cyan));border-radius:999px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}.modal-bg.open{display:flex}.modal{width:min(860px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#132038,#0a1220);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.modal-head h3{margin:0;font-size:24px}.x{background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;width:38px;height:38px;border-radius:50%}
+.toast{position:fixed;bottom:22px;inset-inline-start:22px;z-index:200;background:#0f2a1e;color:#d1fae5;border:1px solid rgba(52,211,153,.5);padding:14px 18px;border-radius:15px;box-shadow:var(--shadow);display:none;max-width:min(440px,calc(100vw - 44px))}.toast.error{background:#35121c;color:#ffe4e6;border-color:rgba(251,113,133,.55)}
+.item-row{display:grid;grid-template-columns:1fr 90px 120px 110px auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}.totals{margin-top:16px;display:grid;gap:8px}.totals div{display:flex;justify-content:space-between}.totals .grand{font-size:21px;font-weight:900;color:var(--amber);border-top:1px solid var(--line);padding-top:12px}
+#printArea{display:none}
+@media(max-width:980px){.links{display:none}.hero-grid,.grid2{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}.admin-shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;display:block;padding:12px}#sideNav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.sidebar>.side-btn,.sidebar>a.side-btn{display:inline-flex;width:auto;margin-inline-end:6px}.side-title{display:none}.side-btn{white-space:nowrap;width:auto}.kpis,.stats{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(4,1fr);row-gap:16px}}
+@media(max-width:620px){.wrap{width:calc(100% - 22px)}.nav{gap:10px}.brand small{display:none}.hero{padding-top:38px}.grid3,.steps,.form-grid,.live-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.section{padding:38px 0}.cta{flex-direction:column;align-items:stretch}.admin-main{padding:18px 11px}.kpis,.stats{grid-template-columns:1fr 1fr}.kpi b{font-size:21px}.toolbar input,.toolbar select{min-width:140px}.item-row{grid-template-columns:1fr 70px}.item-row>*{min-width:0}.bar-row{grid-template-columns:105px 1fr 55px}.timeline{grid-template-columns:repeat(3,1fr)}h1{font-size:40px}.btn{padding:11px 14px}}
+@media print{body>*{display:none!important}#printArea{display:block!important;color:#111;background:#fff;padding:28px;font-family:Cairo,Tajawal,Tahoma,Arial,sans-serif}.print-head{display:flex;justify-content:space-between;border-bottom:3px solid #ff7a18;padding-bottom:16px}.print-table{width:100%;border-collapse:collapse;margin:20px 0}.print-table th,.print-table td{border:1px solid #ddd;padding:10px;text-align:right;color:#111}.print-total{text-align:left;font-size:18px;line-height:2}}
+
+/* Themes, branding, inspection, approval, stacked tables */
+:root{--accent-text:#ffb020;--input-bg:#08101c;--surface-soft:rgba(255,255,255,.045);--topbar-bg:rgba(6,10,17,.88);--sidebar-bg:rgba(8,13,22,.94);--modal-bg:linear-gradient(160deg,#132038,#0a1220);--table-bg:rgba(10,16,27,.72);--live-bg:rgba(3,7,13,.72)}
+html[data-theme="light"]{--bg:#eef4f8;--bg2:#e2edf5;--panel:#ffffff;--panel2:#f8fbfd;--line:#cbd8e4;--text:#102033;--muted:#52657a;--accent-text:#9a4a00;--input-bg:#ffffff;--surface-soft:rgba(16,32,51,.055);--topbar-bg:rgba(255,255,255,.92);--sidebar-bg:#f4f8fb;--modal-bg:linear-gradient(160deg,#ffffff,#eef5fa);--table-bg:#ffffff;--live-bg:#ffffff;--shadow:0 24px 60px rgba(31,58,86,.16)}
+html[data-theme="light"] body{background:radial-gradient(900px 500px at 85% -5%,rgba(255,122,24,.16),transparent 60%),radial-gradient(800px 500px at 5% 10%,rgba(34,211,238,.18),transparent 60%),var(--bg)}
+.topbar{background:var(--topbar-bg)}
+.nav{flex-wrap:wrap;padding-block:10px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links{color:var(--text)}html[data-theme="light"] .links a:hover{color:var(--accent-text)}
+.btn.ghost{background:var(--surface-soft)}html[data-theme="light"] .btn.red{color:#9f1239;background:#fff1f2}
+.demo-strip{color:var(--text)}html[data-theme="light"] .demo-strip{background:linear-gradient(90deg,rgba(255,122,24,.2),rgba(34,211,238,.2))}
+.eyebrow{color:var(--accent-text)}html[data-theme="light"] .eyebrow{background:#fff7ed}
+.chip{background:var(--surface-soft);color:var(--text)}
+.car-card{background:linear-gradient(160deg,var(--surface-soft),transparent)}html[data-theme="light"] .car-card{background:linear-gradient(160deg,#ffffff,#eaf3f9)}
+.live-box{background:var(--live-bg)}
+.meta,label{color:var(--muted)} .price{color:var(--accent-text)}
+input,select,textarea{background:var(--input-bg);color:var(--text)}html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{border-color:#b8c9d9}
+html[data-theme="light"] .status-pill{color:#075985;background:#e0f2fe}html[data-theme="light"] .status-pill.orange{color:#9a3412;background:#ffedd5}html[data-theme="light"] .status-pill.green{color:#065f46;background:#d1fae5}html[data-theme="light"] .status-pill.red{color:#9f1239;background:#ffe4e6}html[data-theme="light"] .status-pill.gray{color:#334155;background:#e2e8f0}
+html[data-theme="light"] .dot{background:#e2e8f0}html[data-theme="light"] .tstep.done{color:#065f46}html[data-theme="light"] .tstep.current{color:#9a3412}
+.sidebar{background:var(--sidebar-bg)}.side-btn{color:var(--text)}html[data-theme="light"] .side-btn:hover,html[data-theme="light"] .side-btn.active{color:#102033}
+.table-wrap{background:var(--table-bg)}th{color:var(--muted);background:var(--surface-soft)}th,td{border-bottom-color:var(--line)}tr:hover td{background:var(--surface-soft)}
+.bar{background:var(--line)}
+.modal{background:var(--modal-bg);color:var(--text)}.x{background:var(--surface-soft);color:var(--text)}
+.item-row{border-bottom-color:var(--line)}
+.approval-card{border:2px solid var(--amber);background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(34,211,238,.08));border-radius:20px;padding:20px;margin:20px 0}.approval-card h3{margin:0 0 8px}.approval-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.inspection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}.inspection-item{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface-soft)}.inspection-item b{display:block;margin-bottom:6px}.inspection-item p{margin:8px 0 0;color:var(--muted);line-height:1.7}.insp-pill{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}.insp-good{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}.insp-watch{background:rgba(255,176,32,.16);color:#fcd34d;border:1px solid rgba(255,176,32,.5)}.insp-replace{background:rgba(251,113,133,.16);color:#fda4af;border:1px solid rgba(251,113,133,.5)}html[data-theme="light"] .insp-good{color:#065f46;background:#d1fae5}html[data-theme="light"] .insp-watch{color:#92400e;background:#fef3c7}html[data-theme="light"] .insp-replace{color:#9f1239;background:#ffe4e6}
+.next-service{border:1px dashed var(--cyan);background:rgba(34,211,238,.08);border-radius:16px;padding:15px;margin:16px 0}
+.inspection-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inspection-editor .card{padding:16px}
+.accent-choices{display:flex;gap:10px;flex-wrap:wrap}.accent-choice{border:2px solid var(--line);background:var(--surface-soft);color:var(--text);border-radius:14px;padding:11px 14px;font-weight:800}.accent-choice.selected{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.16)}
+@media(max-width:620px){
+ .nav{gap:8px;padding-block:9px}.brand{font-size:15px}.logo{width:40px;height:40px}.top-actions{width:100%;justify-content:flex-start}.top-actions .btn{flex:1 1 auto;padding:9px 10px;font-size:12px}
+ .inspection-grid,.inspection-editor{grid-template-columns:1fr}
+ .table-wrap{overflow:visible;border:0;background:transparent;border-radius:0}
+ .table-wrap table{display:block;min-width:0;width:100%}
+ .table-wrap thead{display:none}.table-wrap tbody{display:block}
+ .table-wrap tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 14px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+ .table-wrap td{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+ .table-wrap td:last-child{border-bottom:0}
+ .table-wrap td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:900;padding-top:2px}
+ .table-wrap td[colspan]{display:block}.table-wrap td[colspan]::before{display:none}
+ .table-wrap .actions{justify-content:flex-start}.table-wrap .actions .btn{min-height:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo-strip">⚠️ <b>نموذج تجريبي ببيانات وهمية</b> لعرض نظام إدارة مركز صيانة سيارات — قابل للتخصيص باسم وخدمات وأسعار أي مركز حقيقي.</div>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#" onclick="showCustomer();return false"><span class="logo">⚙</span><span><span id="brandName">APEX AUTO</span><small id="brandTagline">مركز صيانة تجريبي</small></span></a>
+<nav class="links"><a href="#services">الخدمات</a><a href="#booking">احجز موعد</a><a href="#track">تتبع سيارتك</a><a href="#reviews">آراء توضيحية</a></nav>
+<div class="top-actions"><button class="btn ghost sm" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الفاتح والداكن">☀️ فاتح</button><button class="btn ghost sm" onclick="openBranding()">🎨 خصّص المركز</button><button class="btn ghost sm" onclick="resetDemo()">↺ إعادة ضبط الديمو</button><button class="btn sm" id="adminToggle" onclick="toggleAdmin()">لوحة الإدارة</button></div>
+</div></header>
+
+<main id="customerView">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">● حجز وتتبع وإدارة صيانة في مكان واحد</span>
+<h1>سيارتك في الصيانة؟<br><span class="grad">اعرف كل خطوة لحظة بلحظة</span></h1>
+<p class="lead">احجز موعدك، تابع حالة سيارتك من الاستلام حتى التسليم، واعرف التكلفة والبنود بوضوح قبل اعتماد أي شغل إضافي.</p>
+<div class="hero-actions"><a class="btn" href="#booking">احجز موعد صيانة ←</a><a class="btn ghost" href="#track">تتبع سيارتي</a><button class="btn cyan" onclick="showAdmin('overview')">شاهد لوحة الإدارة</button><a class="btn green center-whatsapp" target="_blank" rel="noopener" href="https://wa.me/201035153618">واتساب المركز</a></div>
+<div class="hero-points"><span class="chip">✓ أسعار تقديرية واضحة</span><span class="chip">✓ موافقة قبل الشغل الإضافي</span><span class="chip">✓ فاتورة مفصلة</span><span class="chip">✓ سجل صيانة للسيارة</span></div>
+</div>
+<div class="car-card">
+<svg class="car-svg" viewBox="0 0 720 330" role="img" aria-label="رسم توضيحي لسيارة رياضية">
+<defs><linearGradient id="carG" x1="0" x2="1"><stop offset="0" stop-color="#ff7a18"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="glassG" x1="0" x2="1"><stop offset="0" stop-color="#164e63"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs>
+<ellipse cx="360" cy="286" rx="300" ry="24" fill="rgba(0,0,0,.45)"/>
+<path d="M55 238 C95 190 160 178 235 168 L315 92 C340 68 390 58 445 72 L545 112 C625 128 670 170 678 226 L660 250 L575 252 A72 72 0 0 0 435 252 L285 252 A72 72 0 0 0 145 252 L72 252 Z" fill="url(#carG)"/>
+<path d="M255 160 L330 94 C350 78 392 72 432 82 L505 112 L540 154 Z" fill="url(#glassG)" opacity=".92"/>
+<path d="M380 82 L372 158 M255 160 L540 154" stroke="#07111f" stroke-width="7"/>
+<path d="M78 218 C210 196 500 190 655 214" stroke="rgba(255,255,255,.65)" stroke-width="5" fill="none"/>
+<circle cx="215" cy="252" r="58" fill="#07111f"/><circle cx="215" cy="252" r="34" fill="#1e293b"/><circle cx="215" cy="252" r="12" fill="#f8fafc"/>
+<circle cx="505" cy="252" r="58" fill="#07111f"/><circle cx="505" cy="252" r="34" fill="#1e293b"/><circle cx="505" cy="252" r="12" fill="#f8fafc"/>
+<path d="M610 190 L665 202 L650 220 L600 211Z" fill="#fef3c7"/><path d="M70 205 L112 198 L105 218 L68 224Z" fill="#fecdd3"/>
+</svg>
+<div class="live-grid"><div class="live-box"><b id="heroCars">0</b><span>سيارة داخل المركز الآن</span></div><div class="live-box"><b id="heroReady">0</b><span>جاهزة للتسليم</span></div><div class="live-box"><b id="heroBookings">0</b><span>حجز اليوم</span></div></div>
+</div>
+</div></section>
+
+<section class="section" id="services"><div class="wrap">
+<div class="section-head"><div><h2>خدمات وأسعار تقديرية</h2><p>الأسعار والمدد توضيحية داخل النموذج، وتتأكد بعد فحص السيارة واعتمادك.</p></div><a class="btn ghost" href="#booking">احجز خدمة</a></div>
+<div class="grid3" id="servicesGrid"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><div><h2>إزاي بنشتغل؟</h2><p>رحلة واضحة من أول الحجز لحد استلام السيارة.</p></div></div>
+<div class="steps">
+<div class="card"><div class="step-num">1</div><h3>احجز موعدك</h3><p class="muted">اختار الخدمة والوقت المناسب وسجل بيانات السيارة.</p></div>
+<div class="card"><div class="step-num">2</div><h3>فحص وتقدير</h3><p class="muted">نفحص السيارة ونوضح البنود والتكلفة قبل التنفيذ.</p></div>
+<div class="card"><div class="step-num">3</div><h3>تابع لحظة بلحظة</h3><p class="muted">اعرف المرحلة الحالية وموعد التسليم المتوقع برقم الحجز.</p></div>
+<div class="card"><div class="step-num">4</div><h3>استلم بفاتورة</h3><p class="muted">فاتورة مفصلة بالخدمات وقطع الغيار وسجل محفوظ لسيارتك.</p></div>
+</div>
+<div class="stats" style="margin-top:16px">
+<div class="card stat"><b>+4,800</b><span>سيارة تمت خدمتها — رقم توضيحي</span></div>
+<div class="card stat"><b>4.9/5</b><span>تقييم رضا العملاء — نموذج</span></div>
+<div class="card stat"><b>45 دقيقة</b><span>متوسط الصيانة الدورية — تقديري</span></div>
+<div class="card stat"><b>6 شهور</b><span>ضمان توضيحي على أعمال مختارة</span></div>
+</div></div></section>
+
+<section class="section" id="booking"><div class="wrap">
+<div class="section-head"><div><h2>احجز موعد صيانة</h2><p>املأ البيانات وسيظهر حجزك فورًا في لوحة الإدارة التجريبية.</p></div></div>
+<form class="card" id="bookingForm">
+<div class="form-grid">
+<div class="field"><label>اسم العميل *</label><input id="bkName" placeholder="اسم العميل" required></div>
+<div class="field"><label>رقم الموبايل المصري *</label><input id="bkPhone" inputmode="numeric" placeholder="01xxxxxxxxx" required></div>
+<div class="field"><label>نوع الخدمة *</label><select id="bkService" required></select></div>
+<div class="field"><label>ماركة السيارة *</label><input id="bkBrand" placeholder="ماركة السيارة" required></div>
+<div class="field"><label>الموديل *</label><input id="bkModel" placeholder="موديل السيارة" required></div>
+<div class="field"><label>سنة الصنع *</label><input id="bkYear" type="number" min="1990" max="2027" placeholder="سنة الصنع" required></div>
+<div class="field"><label>رقم اللوحة *</label><input id="bkPlate" placeholder="رقم اللوحة" required></div>
+<div class="field"><label>تاريخ الموعد *</label><input id="bkDate" type="date" required></div>
+<div class="field"><label>الوقت *</label><select id="bkTime" required></select></div>
+<div class="field full"><label>ملاحظات أو وصف المشكلة</label><textarea id="bkNotes" placeholder="اكتب أي صوت أو عطل ملاحظ"></textarea></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" type="submit">تأكيد الحجز</button><button class="btn ghost" type="button" onclick="fillBookingDemo()">ملء بيانات تجريبية</button></div>
+<div id="bookingSuccess"></div>
+</form></div></section>
+
+<section class="section" id="track"><div class="wrap">
+<div class="section-head"><div><h2>تتبع سيارتك</h2><p>ادخل رقم الحجز أو رقم الموبايل لعرض أحدث حالة وتكلفة وموعد تسليم.</p></div></div>
+<div class="card">
+<div class="toolbar" style="margin:0"><input id="trackInput" placeholder="رقم الحجز أو الموبايل"><button class="btn" onclick="trackCar()">تتبع الآن</button><button class="btn ghost" onclick="fillTrackDemo()">جرّب برقم تجريبي</button></div>
+<div class="track-result" id="trackResult"><div class="empty">لسه ما بحثتش عن سيارة. جرّب الرقم التجريبي أو احجز موعدًا جديدًا.</div></div>
+</div></div></section>
+
+<section class="section" id="reviews"><div class="wrap">
+<div class="section-head"><div><h2>آراء توضيحية</h2><p>أمثلة وهمية لعرض شكل قسم الآراء داخل النموذج.</p></div></div>
+<div class="grid3">
+<div class="card"><div class="stars">★★★★★</div><p class="quote">“عرفت سيارتي وصلت لأي مرحلة من غير ما أكلم المركز كل شوية.”</p><b>عميل تجريبي</b><div class="muted">صيانة دورية</div></div>
+<div class="card"><div class="stars">★★★★★</div><p class="quote">“التكلفة والبنود كانت واضحة قبل ما أوافق على تغيير أي قطعة.”</p><b>عميلة تجريبية</b><div class="muted">فرامل وعفشة</div></div>
+<div class="card"><div class="stars">★★★★★</div><p class="quote">“الحجز سريع، والفاتورة فيها كل خدمة وقطعة غيار بالتفصيل.”</p><b>عميل تجريبي</b><div class="muted">كشف أعطال</div></div>
+</div>
+<div class="cta" style="margin-top:22px"><div><h2 style="margin:0 0 8px">عندك مركز صيانة وعايز نظام زي ده؟</h2><p class="muted" style="margin:0">يتخصص باسم مركزك وخدماتك وأسعارك وفريقك وطريقة شغلك.</p></div><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/201035153618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%85%D8%A7%D8%AB%D9%84">اطلب نظامك على واتساب</a></div>
+</div></section>
+</main>
+
+<section id="adminView"><div class="admin-shell">
+<aside class="sidebar"><div class="side-title"><span class="brand-name-text">APEX AUTO</span> — إدارة المركز Demo</div><div id="sideNav"></div>
+<button class="side-btn" onclick="showCustomer()">↩ موقع العميل</button>
+<button class="side-btn" onclick="resetDemo()">↺ إعادة ضبط البيانات</button>
+<a class="side-btn" target="_blank" rel="noopener" href="https://wa.me/201035153618">💬 طلب نظام مماثل</a></aside>
+<div class="admin-main"><div class="admin-head"><div><h2 id="adminTitle">نظرة عامة</h2><div class="muted" id="adminSubtitle">بيانات تجريبية محلية داخل متصفحك فقط</div></div><button class="btn ghost" onclick="showCustomer()">عرض موقع العميل</button></div>
+<div id="adminContent"></div></div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span><span class="brand-name-text">APEX AUTO</span> — <span class="brand-tagline-text">مركز صيانة تجريبي</span> • نموذج Demo ببيانات افتراضية للعرض فقط.</span><span style="display:flex;gap:14px;flex-wrap:wrap"><a class="center-whatsapp" target="_blank" rel="noopener" href="https://wa.me/201035153618">واتساب المركز</a><a target="_blank" rel="noopener" href="https://wa.me/201035153618">تنفيذ وتخصيص: أحمد فتحي — واتساب</a></span></div></footer>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div><div id="printArea"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='apex_auto_service_demo_v1';
+const SERVICES=[
+{id:'periodic',icon:'🛢️',name:'صيانة دورية',price:1850,duration:'45–60 دقيقة',desc:'زيت وفلتر وفحص سوائل ونقاط أمان أساسية حسب حالة السيارة.'},
+{id:'brakes',icon:'🛑',name:'فرامل وعفشة',price:2400,duration:'2–3 ساعات',desc:'فحص تيل وأقراص ومساعدين وجلب مع تقرير واضح قبل الاستبدال.'},
+{id:'diagnostic',icon:'💻',name:'كشف أعطال كمبيوتر',price:650,duration:'45 دقيقة',desc:'قراءة أكواد الأعطال وفحص الحساسات وتحديد سبب المشكلة بدقة.'},
+{id:'ac',icon:'❄️',name:'تكييف السيارة',price:1450,duration:'1–2 ساعة',desc:'فحص تسريب وشحن فريون وقياس كفاءة التبريد وتنظيف الفلتر.'},
+{id:'electrical',icon:'⚡',name:'كهرباء وبطارية',price:900,duration:'1 ساعة',desc:'فحص بطارية ودينامو ومارش ودوائر الإضاءة والفيوزات.'},
+{id:'engine',icon:'🔧',name:'ميكانيكا محرك',price:4500,duration:'حسب الفحص',desc:'تشخيص أصوات وتسريبات وأداء المحرك مع تقدير قبل الفك.'}];
+const STAGES=['استلام','فحص','انتظار موافقة','قيد الصيانة','اختبار','جاهز للتسليم','تم التسليم'];
+const ORDER_STATUSES=[...STAGES,'ملغي'];
+const TIMES=['09:00','10:30','12:00','13:30','15:00','16:30','18:00'];
+let state,currentSection='overview',orderSearch='',orderFilter='الكل',bookingSearch='',bookingFilter='الكل',partSearch='',invoiceSearch='',invoiceFilter='الكل',customerSearch='',sortOrders='new';
+function dOff(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function dtOff(n,h=16){return dOff(n)+'T'+String(h).padStart(2,'0')+':00'}
+function uid(p){return p+'-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function money(n){return Number(n||0).toLocaleString('en-US')+' ج.م'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function serviceName(id){return SERVICES.find(s=>s.id===id)?.name||id}
+function servicePrice(id){return SERVICES.find(s=>s.id===id)?.price||0}
+const INSPECTION_POINTS=[['brakes','تيل الفرامل'],['battery','البطارية'],['fluids','الزيوت والسوائل'],['suspension','العفشة']];
+const INSPECTION_STATUSES=['سليم','يحتاج متابعة','يحتاج تغيير'];
+const DEFAULT_BRANDING={name:'APEX AUTO',tagline:'مركز صيانة تجريبي',whatsapp:'01035153618',accent:'orange'};
+let branding={...DEFAULT_BRANDING};
+function defaultInspection(order={}){const seedText=String(order.id||'')+String(order.service||'');const n=[...seedText].reduce((a,c)=>a+c.charCodeAt(0),0);const patterns=[['سليم','سليم','يحتاج متابعة','سليم'],['يحتاج متابعة','سليم','سليم','يحتاج تغيير'],['سليم','يحتاج متابعة','سليم','سليم'],['يحتاج تغيير','سليم','يحتاج متابعة','يحتاج متابعة']];const notes={'سليم':'الحالة طبيعية ولا تحتاج تدخلًا الآن.','يحتاج متابعة':'يُنصح بمتابعتها في الزيارة القادمة.','يحتاج تغيير':'يُنصح بالاستبدال بعد موافقة العميل.'};return INSPECTION_POINTS.map(([key,label],i)=>{const status=patterns[n%patterns.length][i];return{key,label,status,note:notes[status]}})}
+function normalizeNextService(v){return{date:v?.date||'',km:v?.km?Number(v.km):''}}
+function normalizeState(st){st=st&&typeof st==='object'?st:seed();['techs','parts','bookings','orders','invoices'].forEach(k=>{if(!Array.isArray(st[k]))st[k]=[]});
+st.orders.forEach(o=>{if(!Array.isArray(o.items))o.items=[];const old=Array.isArray(o.inspection)?o.inspection:[];o.inspection=INSPECTION_POINTS.map(([key,label])=>{const found=old.find(x=>x.key===key||x.label===label)||{};return{key,label,status:INSPECTION_STATUSES.includes(found.status)?found.status:'سليم',note:found.note||''}});
+o.nextService=normalizeNextService(o.nextService);o.approval={status:o.approval?.status||(o.status==='انتظار موافقة'?'pending':''),at:o.approval?.at||'',reviewAt:o.approval?.reviewAt||'',note:o.approval?.note||''}});
+st.invoices.forEach(i=>{if(!Array.isArray(i.items))i.items=[];i.nextService=normalizeNextService(i.nextService)});return st}
+function nextServiceText(v){v=normalizeNextService(v);const bits=[];if(v.date)bits.push('بتاريخ '+v.date);if(v.km)bits.push('عند عداد '+Number(v.km).toLocaleString('en-US')+' كم');return bits.join(' أو ')}
+function inspectionClass(status){return status==='سليم'?'insp-good':status==='يحتاج تغيير'?'insp-replace':'insp-watch'}
+function inspectionHtml(order){return `<h4>تقرير فحص نقاط السيارة</h4><div class="inspection-grid">${order.inspection.map(x=>`<div class="inspection-item"><b>${esc(x.label)}</b><span class="insp-pill ${inspectionClass(x.status)}">${esc(x.status)}</span><p>${esc(x.note||'لا توجد ملاحظة.')}</p></div>`).join('')}</div>`}
+function decorateTables(root=document){root.querySelectorAll('.table-wrap table').forEach(table=>{const heads=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());table.querySelectorAll('tbody tr').forEach(tr=>{[...tr.children].forEach((td,i)=>{if(!td.hasAttribute('colspan'))td.dataset.label=heads[i]||''})})})}
+function downloadCsv(filename,headers,rows){const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const csv='\uFEFF'+[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تنزيل ملف CSV')}
+function exportPartsCsv(){const rows=window._filteredParts||state.parts;downloadCsv('apex-auto-parts.csv',['اسم القطعة','الكود','الكمية','حد التنبيه','السعر','الحالة'],rows.map(p=>[p.name,p.sku,p.qty,p.min,p.price,p.qty<=p.min?'منخفض':'متاح']))}
+function exportInvoicesCsv(){const rows=window._filteredInvoices||state.invoices;downloadCsv('apex-auto-invoices.csv',['رقم الفاتورة','أمر الشغل','العميل','الموبايل','التاريخ','الإجمالي','المدفوع','المتبقي','الحالة','الصيانة القادمة'],rows.map(i=>[i.id,i.orderId,i.name,i.phone,i.date,i.total,i.paid,Math.max(0,i.total-i.paid),invoiceStatus(i),nextServiceText(i.nextService)]))}
+function currentTheme(){return document.documentElement.dataset.theme==='light'?'light':'dark'}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;try{localStorage.setItem('apex_auto_theme_v1',theme)}catch(e){}const b=$('themeToggle');if(b){b.textContent=theme==='light'?'🌙 داكن':'☀️ فاتح';b.setAttribute('aria-pressed',theme==='light')}}
+function toggleTheme(){applyTheme(currentTheme()==='light'?'dark':'light');toast(currentTheme()==='light'?'تم تفعيل الوضع الفاتح':'تم تفعيل الوضع الداكن')}
+function centerWaNumber(){let p=String(branding.whatsapp||'').replace(/\D/g,'');if(p.startsWith('0'))p='20'+p.slice(1);return p}
+function applyBranding(){const pal={orange:['#ff7a18','#ffb020'],cyan:['#0891b2','#22d3ee'],green:['#059669','#34d399']};const colors=pal[branding.accent]||pal.orange;document.documentElement.style.setProperty('--orange',colors[0]);document.documentElement.style.setProperty('--amber',colors[1]);
+if($('brandName'))$('brandName').textContent=branding.name;if($('brandTagline'))$('brandTagline').textContent=branding.tagline;document.querySelectorAll('.brand-name-text').forEach(e=>e.textContent=branding.name);document.querySelectorAll('.brand-tagline-text').forEach(e=>e.textContent=branding.tagline);
+document.title=branding.name+' | نظام مركز صيانة سيارات — نموذج تجريبي';const href='https://wa.me/'+centerWaNumber()+'?text='+encodeURIComponent('أهلًا '+branding.name+'، عايز أحجز أو أستفسر عن صيانة سيارتي');document.querySelectorAll('.center-whatsapp').forEach(a=>a.href=href)}
+function loadBranding(){try{branding={...DEFAULT_BRANDING,...JSON.parse(localStorage.getItem('apex_auto_branding_v1')||'{}')}}catch(e){branding={...DEFAULT_BRANDING}}applyBranding()}
+function openBranding(){openModal('🎨 خصّص المركز',`<form onsubmit="saveBranding(event)"><div class="form-grid"><div class="field wide"><label>اسم المركز *</label><input id="brandInputName" required maxlength="40" value="${esc(branding.name)}" placeholder="اسم المركز"></div><div class="field wide"><label>الوصف المختصر</label><input id="brandInputTagline" maxlength="70" value="${esc(branding.tagline)}" placeholder="وصف مختصر للمركز"></div><div class="field wide"><label>رقم واتساب المركز *</label><input id="brandInputWhatsapp" required inputmode="tel" value="${esc(branding.whatsapp)}" placeholder="رقم واتساب المركز"></div><div class="field wide"><label>اللون الأساسي</label><div class="accent-choices">${[['orange','🟠 برتقالي'],['cyan','🔵 سماوي'],['green','🟢 أخضر']].map(([v,l])=>`<button type="button" class="accent-choice ${branding.accent===v?'selected':''}" data-accent="${v}" onclick="selectAccent('${v}')">${l}</button>`).join('')}</div><input type="hidden" id="brandInputAccent" value="${esc(branding.accent)}"></div></div><p class="muted">ده تخصيص لعرض الـDemo باسم مركز العميل المحتمل، وتنبيه النموذج التجريبي وزر طلب نظام مماثل من أحمد فتحي يفضلوا ظاهرين.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">حفظ وتطبيق الهوية</button><button class="btn ghost" type="button" onclick="resetBranding()">استعادة APEX AUTO</button></div></form>`)}
+function selectAccent(v){$('brandInputAccent').value=v;document.querySelectorAll('.accent-choice').forEach(b=>b.classList.toggle('selected',b.dataset.accent===v))}
+function saveBranding(e){e.preventDefault();const phone=$('brandInputWhatsapp').value.trim();const digits=phone.replace(/\D/g,'');if(digits.length<10||digits.length>15)return toast('ادخل رقم واتساب صحيحًا للمركز',true);branding={name:$('brandInputName').value.trim()||DEFAULT_BRANDING.name,tagline:$('brandInputTagline').value.trim()||DEFAULT_BRANDING.tagline,whatsapp:phone,accent:$('brandInputAccent').value};try{localStorage.setItem('apex_auto_branding_v1',JSON.stringify(branding))}catch(err){}applyBranding();closeModal();toast('تم تطبيق هوية '+branding.name)}
+function resetBranding(){branding={...DEFAULT_BRANDING};try{localStorage.setItem('apex_auto_branding_v1',JSON.stringify(branding))}catch(e){}applyBranding();closeModal();toast('تمت استعادة هوية APEX AUTO')}
+function seed(){return {
+techs:[{id:'T1',name:'كريم سامي',specialty:'ميكانيكا',available:true},{id:'T2',name:'محمود علي',specialty:'كهرباء وكشف أعطال',available:true},{id:'T3',name:'يوسف حسن',specialty:'فرامل وعفشة',available:true},{id:'T4',name:'عمر خالد',specialty:'تكييف وصيانة دورية',available:false}],
+parts:[
+{id:'P1',sku:'OIL-5W30',name:'زيت محرك 5W-30',qty:18,min:6,price:1450},{id:'P2',sku:'FLT-OIL',name:'فلتر زيت',qty:24,min:8,price:280},{id:'P3',sku:'BRK-PAD',name:'تيل فرامل أمامي',qty:4,min:5,price:1650},{id:'P4',sku:'BAT-70',name:'بطارية 70 أمبير',qty:7,min:3,price:4200},{id:'P5',sku:'SPK-IR',name:'طقم بوجيهات إيريديوم',qty:11,min:4,price:1350},{id:'P6',sku:'FLT-AIR',name:'فلتر هواء',qty:3,min:6,price:420},{id:'P7',sku:'AC-GAS',name:'فريون تكييف',qty:9,min:4,price:750},{id:'P8',sku:'SHK-F',name:'مساعد أمامي',qty:6,min:4,price:2850},{id:'P9',sku:'ALT-BLT',name:'سير مجموعة',qty:8,min:3,price:680},{id:'P10',sku:'CLN-INJ',name:'منظف رشاشات',qty:14,min:5,price:350}],
+bookings:[
+{id:'BK-DEMO1',name:'أحمد محمود',phone:'01012345678',brand:'هيونداي',model:'إلنترا',year:2021,plate:'أ ب ج 1234',service:'periodic',date:dOff(0),time:'10:30',notes:'صيانة 60 ألف',status:'تم تحويله'},
+{id:'BK-DEMO2',name:'سارة خالد',phone:'01123456789',brand:'كيا',model:'سيراتو',year:2020,plate:'س ع ر 5678',service:'brakes',date:dOff(0),time:'12:00',notes:'صوت عند الفرملة',status:'تم تحويله'},
+{id:'BK-DEMO3',name:'محمد إبراهيم',phone:'01234567890',brand:'تويوتا',model:'كورولا',year:2022,plate:'ق ن ص 9012',service:'diagnostic',date:dOff(0),time:'15:00',notes:'لمبة محرك منورة',status:'مؤكد'},
+{id:'BK-DEMO4',name:'نورهان سامي',phone:'01534567891',brand:'نيسان',model:'صني',year:2019,plate:'د هـ و 3456',service:'ac',date:dOff(1),time:'09:00',notes:'التكييف ضعيف',status:'مؤكد'},
+{id:'BK-DEMO5',name:'كريم عادل',phone:'01098765432',brand:'شيفروليه',model:'أوبترا',year:2018,plate:'ل م ن 7890',service:'electrical',date:dOff(1),time:'13:30',notes:'تأخير في الدوارة',status:'مؤكد'},
+{id:'BK-DEMO6',name:'هبة مصطفى',phone:'01198765432',brand:'رينو',model:'لوجان',year:2021,plate:'ر س ش 2468',service:'periodic',date:dOff(-1),time:'10:30',notes:'',status:'تم تحويله'}],
+orders:[
+{id:'WO-1001',bookingId:'BK-DEMO1',name:'أحمد محمود',phone:'01012345678',brand:'هيونداي',model:'إلنترا',year:2021,plate:'أ ب ج 1234',service:'periodic',techId:'T4',bay:'باي 1',status:'قيد الصيانة',date:dOff(0),delivery:dtOff(0,17),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:'صيانة دورية',qty:1,price:1850},{type:'part',refId:'P1',name:'زيت محرك 5W-30',qty:1,price:1450},{type:'part',refId:'P2',name:'فلتر زيت',qty:1,price:280}]},
+{id:'WO-1002',bookingId:'BK-DEMO2',name:'سارة خالد',phone:'01123456789',brand:'كيا',model:'سيراتو',year:2020,plate:'س ع ر 5678',service:'brakes',techId:'T3',bay:'باي 2',status:'انتظار موافقة',date:dOff(0),delivery:dtOff(0,19),discount:100,taxRate:0,stockDeducted:true,approval:{status:'pending',at:'',reviewAt:''},nextService:{date:dOff(90),km:85000},inspection:[{key:'brakes',label:'تيل الفرامل',status:'يحتاج تغيير',note:'سماكة التيل منخفضة ويُنصح بالاستبدال الآن.'},{key:'battery',label:'البطارية',status:'سليم',note:'جهد الشحن والبطارية ضمن الطبيعي.'},{key:'fluids',label:'الزيوت والسوائل',status:'يحتاج متابعة',note:'زيت الفرامل قريب من موعد التغيير.'},{key:'suspension',label:'العفشة',status:'يحتاج متابعة',note:'جلبة أمامية بها تشقق بسيط.'}],items:[{type:'service',name:'فرامل وعفشة',qty:1,price:2400},{type:'part',refId:'P3',name:'تيل فرامل أمامي',qty:1,price:1650}]},
+{id:'WO-1003',bookingId:'BK-DEMO6',name:'هبة مصطفى',phone:'01198765432',brand:'رينو',model:'لوجان',year:2021,plate:'ر س ش 2468',service:'periodic',techId:'T1',bay:'باي 3',status:'جاهز للتسليم',date:dOff(-1),delivery:dtOff(0,12),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:'صيانة دورية',qty:1,price:1850},{type:'part',refId:'P6',name:'فلتر هواء',qty:1,price:420}]},
+{id:'WO-1004',bookingId:'',name:'عمرو حسن',phone:'01298765432',brand:'فيات',model:'تيبو',year:2022,plate:'ط ظ ع 1357',service:'diagnostic',techId:'T2',bay:'باي 4',status:'فحص',date:dOff(0),delivery:dtOff(1,14),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:'كشف أعطال كمبيوتر',qty:1,price:650}]},
+{id:'WO-1005',bookingId:'',name:'منى وليد',phone:'01598765432',brand:'إم جي',model:'5',year:2023,plate:'ف ق ك 8642',service:'ac',techId:'T4',bay:'باي 1',status:'اختبار',date:dOff(-1),delivery:dtOff(0,16),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:'تكييف السيارة',qty:1,price:1450},{type:'part',refId:'P7',name:'فريون تكييف',qty:1,price:750}]},
+{id:'WO-1006',bookingId:'',name:'طارق سمير',phone:'01055554444',brand:'سكودا',model:'أوكتافيا',year:2020,plate:'ج ح خ 9753',service:'engine',techId:'T1',bay:'باي 2',status:'تم التسليم',date:dOff(-3),delivery:dtOff(-2,18),discount:250,taxRate:0,stockDeducted:true,items:[{type:'service',name:'ميكانيكا محرك',qty:1,price:4500},{type:'part',refId:'P5',name:'طقم بوجيهات إيريديوم',qty:1,price:1350}]},
+{id:'WO-1007',bookingId:'',name:'دينا أشرف',phone:'01155554444',brand:'بيجو',model:'301',year:2019,plate:'ز س ش 1122',service:'electrical',techId:'T2',bay:'باي 3',status:'استلام',date:dOff(0),delivery:dtOff(1,12),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:'كهرباء وبطارية',qty:1,price:900}]}],
+invoices:[
+{id:'INV-2001',orderId:'WO-1003',name:'هبة مصطفى',phone:'01198765432',date:dOff(0),total:2270,paid:1000,nextService:{date:dOff(90),km:72000},items:[{name:'صيانة دورية',qty:1,price:1850},{name:'فلتر هواء',qty:1,price:420}],discount:0,tax:0},
+{id:'INV-2002',orderId:'WO-1006',name:'طارق سمير',phone:'01055554444',date:dOff(-2),total:5600,paid:5600,items:[{name:'ميكانيكا محرك',qty:1,price:4500},{name:'طقم بوجيهات إيريديوم',qty:1,price:1350}],discount:250,tax:0},
+{id:'INV-2003',orderId:'WO-1005',name:'منى وليد',phone:'01598765432',date:dOff(0),total:2200,paid:0,items:[{name:'تكييف السيارة',qty:1,price:1450},{name:'فريون تكييف',qty:1,price:750}],discount:0,tax:0}]
+}}
+function load(){try{state=normalizeState(JSON.parse(localStorage.getItem(KEY))||seed())}catch(e){state=normalizeState(seed())}save(false)}
+function save(render=true){state=normalizeState(state);localStorage.setItem(KEY,JSON.stringify(state));if(render){renderHero();if($('adminView').style.display==='block')renderAdmin()}}
+function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.className='toast'+(error?' error':'');t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3600)}
+function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalBg').classList.add('open')}
+function closeModal(){$('modalBg').classList.remove('open')}
+function confirmBox(title,msg,actionLabel,fn){window._confirmFn=fn;openModal(title,`<p class="muted">${esc(msg)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" onclick="window._confirmFn();closeModal()">${esc(actionLabel)}</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`)}
+function totals(o){const sub=o.items.reduce((a,i)=>a+i.qty*i.price,0);const disc=Math.min(Number(o.discount||0),sub);const tax=(sub-disc)*Number(o.taxRate||0)/100;return{sub,disc,tax,total:sub-disc+tax}}
+function statusPill(s){const cls=s==='تم التسليم'||s==='مدفوعة'||s==='مؤكد'?'green':s==='ملغي'||s==='غير مدفوعة'?'red':s==='جاهز للتسليم'||s==='جزئية'?'orange':s==='تم تحويله'?'gray':'';return `<span class="status-pill ${cls}">${esc(s)}</span>`}
+function waLink(phone,msg){let p=String(phone).replace(/\D/g,'');if(p.startsWith('0'))p='20'+p.slice(1);return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`}
+function renderHero(){const active=state.orders.filter(o=>!['تم التسليم','ملغي'].includes(o.status));$('heroCars').textContent=active.length;$('heroReady').textContent=state.orders.filter(o=>o.status==='جاهز للتسليم').length;$('heroBookings').textContent=state.bookings.filter(b=>b.date===dOff(0)&&b.status!=='ملغي').length}
+function renderServices(){$('servicesGrid').innerHTML=SERVICES.map(s=>`<article class="card service"><div class="icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="meta"><span>تبدأ من</span><span class="price">${money(s.price)}</span></div><div class="meta"><span>المدة التقديرية</span><b>${s.duration}</b></div><button class="btn ghost" onclick="bookService('${s.id}')">احجز الخدمة</button></article>`).join('');
+$('bkService').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.name} — من ${money(s.price)}</option>`).join('');
+$('bkTime').innerHTML=TIMES.map(t=>`<option>${t}</option>`).join('');$('bkDate').min=dOff(0);$('bkDate').value=dOff(0)}
+function bookService(id){$('bkService').value=id;document.getElementById('booking').scrollIntoView({behavior:'smooth'});toast('تم اختيار خدمة '+serviceName(id))}
+function fillBookingDemo(){$('bkName').value='عميل تجريبي';$('bkPhone').value='01012345678';$('bkBrand').value='هيونداي';$('bkModel').value='توسان';$('bkYear').value=2022;$('bkPlate').value='أ ب ج 4321';$('bkNotes').value='فحص عام قبل السفر';toast('تم ملء بيانات تجريبية، راجع الوقت ثم أكد الحجز')}
+function validPhone(p){return /^01[0125]\d{8}$/.test(p)}
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();
+const b={id:uid('BK'),name:$('bkName').value.trim(),phone:$('bkPhone').value.trim(),brand:$('bkBrand').value.trim(),model:$('bkModel').value.trim(),year:+$('bkYear').value,plate:$('bkPlate').value.trim(),service:$('bkService').value,date:$('bkDate').value,time:$('bkTime').value,notes:$('bkNotes').value.trim(),status:'مؤكد'};
+if(!validPhone(b.phone))return toast('ادخل رقم موبايل مصري صحيح من 11 رقمًا يبدأ بـ 01',true);
+if(b.date<dOff(0))return toast('لا يمكن الحجز في تاريخ ماضٍ',true);
+const same=state.bookings.filter(x=>x.date===b.date&&x.time===b.time&&x.status!=='ملغي').length;
+if(same>=3)return toast('هذا الوقت مكتمل في النموذج (الحد 3 سيارات)، اختر وقتًا آخر',true);
+state.bookings.unshift(b);save();e.target.reset();renderServices();
+$('bookingSuccess').innerHTML=`<div class="alert green" style="margin-top:16px"><b>تم تأكيد الحجز بنجاح ✅</b><br>رقم الحجز: <b>${b.id}</b> — ${esc(b.brand)} ${esc(b.model)} يوم ${b.date} الساعة ${b.time}.<br><button class="btn sm" style="margin-top:10px" onclick="document.getElementById('trackInput').value='${b.id}';trackCar();document.getElementById('track').scrollIntoView({behavior:'smooth'})">تتبع الحجز الآن</button></div>`;
+toast('تم إنشاء الحجز '+b.id)});
+function fillTrackDemo(){$('trackInput').value='BK-DEMO2';trackCar()}
+function trackCar(){const q=$('trackInput').value.trim();if(!q)return toast('ادخل رقم الحجز أو الموبايل',true);
+let order=state.orders.find(o=>o.bookingId===q||o.id===q)||state.orders.filter(o=>o.phone===q).sort((a,b)=>b.date.localeCompare(a.date))[0];
+let booking=state.bookings.find(b=>b.id===q)||state.bookings.filter(b=>b.phone===q).sort((a,b)=>b.date.localeCompare(a.date))[0];
+if(!order&&!booking){$('trackResult').innerHTML='<div class="empty">لا توجد نتيجة مطابقة. تأكد من رقم الحجز أو الموبايل.</div>';return}
+if(!order){$('trackResult').innerHTML=`<h3>${esc(booking.brand)} ${esc(booking.model)} — ${esc(booking.plate)}</h3><p class="muted">الحجز ${booking.id} لخدمة ${serviceName(booking.service)} يوم ${booking.date} الساعة ${booking.time}</p>${statusPill(booking.status)}<p>لسه السيارة ما دخلتش أمر شغل. التكلفة التقديرية تبدأ من <b>${money(servicePrice(booking.service))}</b>.</p>`;return}
+const idx=STAGES.indexOf(order.status),t=totals(order);
+$('trackResult').innerHTML=`<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0">${esc(order.brand)} ${esc(order.model)} ${order.year} — ${esc(order.plate)}</h3><p class="muted">أمر شغل ${order.id} ${order.bookingId?'• حجز '+order.bookingId:''} • ${serviceName(order.service)}</p></div>${statusPill(order.status)}</div>
+${order.status==='ملغي'?'<div class="alert red">تم إلغاء أمر الشغل.</div>':`<div class="timeline">${STAGES.map((s,i)=>`<div class="tstep ${i<idx?'done':i===idx?'current':''}"><div class="dot">${i<idx?'✓':i+1}</div>${s}</div>`).join('')}</div>`}
+<div class="grid3"><div class="live-box"><span>التكلفة الحالية</span><b>${money(t.total)}</b></div><div class="live-box"><span>موعد التسليم المتوقع</span><b style="font-size:16px">${esc(order.delivery.replace('T',' '))}</b></div><div class="live-box"><span>مكان العمل</span><b>${esc(order.bay)}</b></div></div>
+<h4>بنود التكلفة</h4>${order.items.map(i=>`<div class="item-row"><span>${esc(i.name)}</span><span>× ${i.qty}</span><span>${money(i.price)}</span><b>${money(i.qty*i.price)}</b><span></span></div>`).join('')}
+${order.status==='انتظار موافقة'?`<div class="approval-card" id="approvalCard"><h3>⚠️ مطلوب موافقتك قبل التنفيذ</h3><p class="muted">راجع البنود والتكلفة التالية، ولن يبدأ الشغل الإضافي قبل موافقتك.</p>${order.items.map(i=>`<div class="item-row"><span>${esc(i.name)}</span><span>× ${i.qty}</span><span>${money(i.price)}</span><b>${money(i.qty*i.price)}</b><span></span></div>`).join('')}<div class="totals"><div class="grand"><span>إجمالي التكلفة المطلوب اعتمادها</span><span>${money(t.total)}</span></div></div>${order.approval?.status==='review'?`<div class="alert" style="margin-top:14px">تم إرسال طلب المراجعة إلى المركز، وسيتواصل معك قبل التنفيذ.</div>`:''}<div class="approval-actions"><button class="btn green" onclick="approveOrder('${order.id}')">✓ موافق على التنفيذ</button><button class="btn red" onclick="requestOrderReview('${order.id}')" ${order.approval?.status==='review'?'disabled':''}>✕ طلب مراجعة</button></div></div>`:order.approval?.status==='approved'?`<div class="alert green" style="margin-top:16px">✓ تم اعتماد التنفيذ${order.approval.at?' في '+esc(order.approval.at.replace('T',' ')):''}.</div>`:''}
+${inspectionHtml(order)}
+${nextServiceText(order.nextService)?`<div class="next-service"><b>🔔 تذكير الصيانة القادمة</b><br>${esc(nextServiceText(order.nextService))}</div>`:''}
+<div class="totals"><div><span>الإجمالي قبل الخصم</span><b>${money(t.sub)}</b></div><div><span>الخصم</span><b>${money(t.disc)}</b></div><div><span>الضريبة</span><b>${money(t.tax)}</b></div><div class="grand"><span>الإجمالي</span><span>${money(t.total)}</span></div></div>`}
+function approveOrder(id){const o=state.orders.find(x=>x.id===id);if(!o||o.status!=='انتظار موافقة')return toast('هذا الأمر لم يعد بانتظار الموافقة',true);o.status='قيد الصيانة';o.approval={status:'approved',at:new Date().toISOString().slice(0,16),reviewAt:o.approval?.reviewAt||'',note:''};save();trackCar();toast('تم اعتماد التنفيذ، وحالة السيارة الآن: قيد الصيانة')}
+function requestOrderReview(id){const o=state.orders.find(x=>x.id===id);if(!o||o.status!=='انتظار موافقة')return toast('هذا الأمر لم يعد بانتظار الموافقة',true);o.approval={status:'review',at:o.approval?.at||'',reviewAt:new Date().toISOString().slice(0,16),note:'العميل طلب مراجعة التكلفة قبل التنفيذ'};save();trackCar();toast('تم إرسال طلب المراجعة إلى المركز')}
+function showCustomer(){$('customerView').style.display='block';$('adminView').style.display='none';$('adminToggle').textContent='لوحة الإدارة';window.scrollTo({top:0,behavior:'smooth'})}
+function toggleAdmin(){$('adminView').style.display==='block'?showCustomer():showAdmin(currentSection)}
+function showAdmin(section='overview'){currentSection=section;$('customerView').style.display='none';$('adminView').style.display='block';$('adminToggle').textContent='موقع العميل';renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+function resetDemo(){confirmBox('إعادة ضبط الديمو','سيتم استبدال كل التعديلات المحلية ببيانات تجريبية جديدة.','إعادة الضبط',()=>{state=normalizeState(seed());save();$('bookingSuccess').innerHTML='';$('trackResult').innerHTML='<div class="empty">تمت إعادة ضبط البيانات التجريبية.</div>';toast('تمت إعادة ضبط الديمو')})}
+</script>
+<script>
+const SECTIONS=[['overview','🏠 نظرة عامة'],['bookings','📅 الحجوزات'],['orders','🔧 أوامر الشغل'],['customers','🚗 العملاء والسيارات'],['parts','📦 قطع الغيار'],['invoices','🧾 الفواتير'],['techs','👨‍🔧 الفنيون'],['reports','📊 التقارير']];
+function invoiceStatus(inv){return inv.paid>=inv.total?'مدفوعة':inv.paid>0?'جزئية':'غير مدفوعة'}
+function techName(id){return state.techs.find(t=>t.id===id)?.name||'غير معين'}
+function renderAdmin(){
+$('sideNav').innerHTML=SECTIONS.map(([id,label])=>`<button class="side-btn ${currentSection===id?'active':''}" onclick="showAdmin('${id}')">${label}</button>`).join('');
+$('adminTitle').textContent=SECTIONS.find(s=>s[0]===currentSection)[1].replace(/^\S+\s/,'');
+({overview:renderOverview,bookings:renderBookings,orders:renderOrders,customers:renderCustomers,parts:renderParts,invoices:renderInvoices,techs:renderTechs,reports:renderReports}[currentSection])();
+}
+function alerts(){const a=[];const today=state.bookings.filter(b=>b.date===dOff(0)&&b.status==='مؤكد');if(today.length)a.push({c:'',t:`📅 ${today.length} حجز مؤكد اليوم بانتظار الاستلام`,go:'bookings'});
+const ready=state.orders.filter(o=>o.status==='جاهز للتسليم');if(ready.length)a.push({c:'green',t:`✅ ${ready.length} سيارة جاهزة للتسليم`,go:'orders'});
+const low=state.parts.filter(p=>p.qty<=p.min);if(low.length)a.push({c:'red',t:`📦 ${low.length} قطعة وصلت لحد التنبيه: ${low.map(p=>p.name).join('، ')}`,go:'parts'});
+const reviews=state.orders.filter(o=>o.approval?.status==='review'&&o.status==='انتظار موافقة');if(reviews.length)a.push({c:'red',t:`✋ ${reviews.length} عميل طلب مراجعة التكلفة قبل التنفيذ: ${reviews.map(o=>o.id).join('، ')}`,go:'orders'});const approvals=state.orders.filter(o=>o.status==='انتظار موافقة'&&o.approval?.status!=='review');if(approvals.length)a.push({c:'',t:`⏳ ${approvals.length} أمر شغل بانتظار موافقة العميل`,go:'orders'});const due=state.invoices.filter(i=>i.paid<i.total);if(due.length)a.push({c:'',t:`🧾 ${due.length} فاتورة بها متبقٍ إجمالي ${money(due.reduce((s,i)=>s+i.total-i.paid,0))}`,go:'invoices'});return a}
+function renderOverview(){const active=state.orders.filter(o=>!['تم التسليم','ملغي'].includes(o.status));const revenue=state.invoices.reduce((s,i)=>s+i.paid,0);const due=state.invoices.reduce((s,i)=>s+Math.max(0,i.total-i.paid),0);
+$('adminContent').innerHTML=`<div class="kpis">
+<div class="kpi"><span>حجوزات اليوم</span><b>${state.bookings.filter(b=>b.date===dOff(0)&&b.status!=='ملغي').length}</b></div>
+<div class="kpi"><span>سيارات داخل المركز</span><b>${active.length}</b></div>
+<div class="kpi"><span>جاهزة للتسليم</span><b>${state.orders.filter(o=>o.status==='جاهز للتسليم').length}</b></div>
+<div class="kpi"><span>المحصل من الفواتير</span><b>${money(revenue)}</b></div>
+<div class="kpi"><span>متبقي تحصيل</span><b>${money(due)}</b></div>
+<div class="kpi"><span>قطع منخفضة</span><b>${state.parts.filter(p=>p.qty<=p.min).length}</b></div>
+<div class="kpi"><span>فنيون متاحون</span><b>${state.techs.filter(t=>t.available).length}</b></div>
+<div class="kpi"><span>أوامر مكتملة</span><b>${state.orders.filter(o=>o.status==='تم التسليم').length}</b></div></div>
+<div class="grid2"><div class="card"><h3>تنبيهات المركز</h3>${alerts().length?alerts().map(a=>`<div class="alert ${a.c}">${esc(a.t)}<br><button class="btn sm ghost" style="margin-top:8px" onclick="showAdmin('${a.go}')">فتح القسم</button></div>`).join(''):'<div class="empty">لا توجد تنبيهات حاليًا</div>'}</div>
+<div class="card"><h3>أحدث أوامر الشغل</h3>${state.orders.slice(0,5).map(o=>`<div class="item-row"><span><b>${esc(o.brand)} ${esc(o.model)}</b><br><small class="muted">${o.id} • ${esc(o.name)}</small></span><span>${statusPill(o.status)}</span><b>${money(totals(o).total)}</b><button class="btn sm ghost" onclick="openOrder('${o.id}')">فتح</button></div>`).join('')}<button class="btn" style="margin-top:14px" onclick="showAdmin('orders')">كل أوامر الشغل</button></div></div>`}
+function renderBookings(){let rows=state.bookings.filter(b=>(bookingFilter==='الكل'||b.status===bookingFilter)&&JSON.stringify(b).includes(bookingSearch));
+$('adminContent').innerHTML=`<div class="toolbar"><input placeholder="ابحث بالاسم أو الموبايل أو اللوحة أو رقم الحجز" value="${esc(bookingSearch)}" oninput="bookingSearch=this.value;renderBookings();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+<select onchange="bookingFilter=this.value;renderBookings()">${['الكل','مؤكد','تم تحويله','ملغي'].map(s=>`<option ${bookingFilter===s?'selected':''}>${s}</option>`).join('')}</select>
+<button class="btn ghost" onclick="showCustomer();setTimeout(()=>document.getElementById('booking').scrollIntoView({behavior:'smooth'}),50)">+ حجز جديد</button></div>
+<div class="table-wrap"><table><thead><tr><th>الحجز</th><th>العميل والسيارة</th><th>الخدمة والموعد</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+${rows.length?rows.map(b=>`<tr><td><b>${b.id}</b><br><small class="muted">${esc(b.notes||'بدون ملاحظات')}</small></td><td><b>${esc(b.name)}</b><br>${esc(b.phone)}<br><small class="muted">${esc(b.brand)} ${esc(b.model)} ${b.year} • ${esc(b.plate)}</small></td><td>${serviceName(b.service)}<br><small class="muted">${b.date} — ${b.time}</small></td><td>${statusPill(b.status)}</td><td><div class="actions">
+${b.status==='مؤكد'?`<button class="btn sm" onclick="createOrderFromBooking('${b.id}')">إنشاء أمر شغل</button><button class="btn sm red" onclick="cancelBooking('${b.id}')">إلغاء</button>`:''}
+${b.status==='تم تحويله'?`<button class="btn sm ghost" onclick="openOrderByBooking('${b.id}')">فتح أمر الشغل</button>`:''}
+<a class="btn sm green" target="_blank" rel="noopener" href="${waLink(b.phone,'أهلًا '+b.name+'، بخصوص حجز صيانة سيارتك '+b.brand+' '+b.model+' رقم '+b.id+' يوم '+b.date+' الساعة '+b.time)}">واتساب</a>
+</div></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">لا توجد حجوزات مطابقة</div></td></tr>'}
+</tbody></table></div>`}
+function cancelBooking(id){confirmBox('إلغاء الحجز','هل تريد إلغاء الحجز '+id+'؟','إلغاء الحجز',()=>{state.bookings.find(b=>b.id===id).status='ملغي';save();toast('تم إلغاء الحجز')})}
+function createOrderFromBooking(id){const b=state.bookings.find(x=>x.id===id);if(state.orders.some(o=>o.bookingId===id))return toast('يوجد أمر شغل لهذا الحجز بالفعل',true);
+const o={id:uid('WO'),bookingId:id,name:b.name,phone:b.phone,brand:b.brand,model:b.model,year:b.year,plate:b.plate,service:b.service,techId:state.techs.find(t=>t.available)?.id||state.techs[0].id,bay:'باي 1',status:'استلام',date:dOff(0),delivery:dtOff(0,18),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:serviceName(b.service),qty:1,price:servicePrice(b.service)}]};
+state.orders.unshift(o);b.status='تم تحويله';save();showAdmin('orders');openOrder(o.id);toast('تم إنشاء أمر الشغل '+o.id)}
+function openOrderByBooking(id){const o=state.orders.find(x=>x.bookingId===id);o?openOrder(o.id):toast('لم يتم العثور على أمر الشغل',true)}
+function renderOrders(){let rows=state.orders.filter(o=>(orderFilter==='الكل'||o.status===orderFilter)&&JSON.stringify(o).toLowerCase().includes(orderSearch.toLowerCase()));
+rows.sort((a,b)=>sortOrders==='total'?totals(b).total-totals(a).total:b.date.localeCompare(a.date));
+$('adminContent').innerHTML=`<div class="toolbar"><input placeholder="ابحث برقم الأمر أو العميل أو اللوحة" value="${esc(orderSearch)}" oninput="orderSearch=this.value;renderOrders();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+<select onchange="orderFilter=this.value;renderOrders()">${['الكل',...ORDER_STATUSES].map(s=>`<option ${orderFilter===s?'selected':''}>${s}</option>`).join('')}</select>
+<select onchange="sortOrders=this.value;renderOrders()"><option value="new" ${sortOrders==='new'?'selected':''}>الأحدث أولًا</option><option value="total" ${sortOrders==='total'?'selected':''}>الأعلى تكلفة</option></select>
+<button class="btn" onclick="newOrderForm()">+ أمر شغل يدوي</button></div>
+<div class="table-wrap"><table><thead><tr><th>الأمر</th><th>العميل والسيارة</th><th>الفني / الباي</th><th>الحالة</th><th>الإجمالي</th><th>إجراءات</th></tr></thead><tbody>
+${rows.length?rows.map(o=>`<tr><td><b>${o.id}</b><br><small class="muted">${o.date} • تسليم ${esc(o.delivery.replace('T',' '))}</small></td><td><b>${esc(o.name)}</b><br><small class="muted">${esc(o.brand)} ${esc(o.model)} • ${esc(o.plate)}</small></td><td>${esc(techName(o.techId))}<br><small class="muted">${esc(o.bay)}</small></td><td>${statusPill(o.status)}${o.approval?.status==='review'?'<br><small style="color:var(--red);font-weight:900">✋ طلب مراجعة من العميل</small>':''}</td><td><b>${money(totals(o).total)}</b></td><td><div class="actions"><button class="btn sm" onclick="openOrder('${o.id}')">إدارة</button><a class="btn sm green" target="_blank" rel="noopener" href="${waLink(o.phone,'أهلًا '+o.name+'، حالة سيارتك '+o.brand+' '+o.model+' الآن: '+o.status+'، والإجمالي الحالي '+money(totals(o).total))}">واتساب</a></div></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty">لا توجد أوامر مطابقة</div></td></tr>'}
+</tbody></table></div>`}
+function newOrderForm(){openModal('أمر شغل يدوي',`<form onsubmit="createManualOrder(event)"><div class="form-grid">
+<div class="field"><label>اسم العميل *</label><input id="moName" required placeholder="اسم العميل"></div>
+<div class="field"><label>الموبايل *</label><input id="moPhone" required placeholder="01xxxxxxxxx"></div>
+<div class="field"><label>الخدمة</label><select id="moService">${SERVICES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+<div class="field"><label>الماركة *</label><input id="moBrand" required placeholder="ماركة السيارة"></div>
+<div class="field"><label>الموديل *</label><input id="moModel" required placeholder="موديل السيارة"></div>
+<div class="field"><label>السنة *</label><input id="moYear" type="number" min="1990" max="2027" required placeholder="سنة الصنع"></div>
+<div class="field"><label>اللوحة *</label><input id="moPlate" required placeholder="رقم اللوحة"></div>
+<div class="field"><label>الفني</label><select id="moTech">${state.techs.map(t=>`<option value="${t.id}">${esc(t.name)} — ${esc(t.specialty)}</option>`).join('')}</select></div>
+<div class="field"><label>الباي</label><select id="moBay">${[1,2,3,4].map(n=>`<option>باي ${n}</option>`).join('')}</select></div>
+<div class="field"><label>موعد التسليم</label><input id="moDelivery" type="datetime-local" value="${dtOff(0,18)}"></div>
+</div><button class="btn" style="margin-top:18px">إنشاء أمر الشغل</button></form>`)}
+function createManualOrder(e){e.preventDefault();if(!validPhone($('moPhone').value.trim()))return toast('رقم الموبايل غير صحيح',true);
+const service=$('moService').value;const o={id:uid('WO'),bookingId:'',name:$('moName').value.trim(),phone:$('moPhone').value.trim(),brand:$('moBrand').value.trim(),model:$('moModel').value.trim(),year:+$('moYear').value,plate:$('moPlate').value.trim(),service,techId:$('moTech').value,bay:$('moBay').value,status:'استلام',date:dOff(0),delivery:$('moDelivery').value||dtOff(0,18),discount:0,taxRate:0,stockDeducted:true,items:[{type:'service',name:serviceName(service),qty:1,price:servicePrice(service)}]};
+state.orders.unshift(o);save();closeModal();showAdmin('orders');openOrder(o.id);toast('تم إنشاء أمر الشغل '+o.id)}
+</script>
+<script>
+function openOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return toast('أمر الشغل غير موجود',true);const t=totals(o);const inv=state.invoices.find(i=>i.orderId===id);
+openModal('إدارة أمر الشغل '+o.id,`
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>${esc(o.name)}</b> • ${esc(o.phone)}<br><span class="muted">${esc(o.brand)} ${esc(o.model)} ${o.year} • ${esc(o.plate)} • ${serviceName(o.service)}</span></div>${statusPill(o.status)}</div>
+<div class="form-grid" style="margin-top:18px">
+<div class="field"><label>حالة أمر الشغل</label><select id="ordStatus">${ORDER_STATUSES.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+<div class="field"><label>الفني المسؤول</label><select id="ordTech">${state.techs.map(x=>`<option value="${x.id}" ${o.techId===x.id?'selected':''}>${esc(x.name)} — ${esc(x.specialty)}</option>`).join('')}</select></div>
+<div class="field"><label>الباي / مكان العمل</label><select id="ordBay">${[1,2,3,4].map(n=>`<option ${o.bay==='باي '+n?'selected':''}>باي ${n}</option>`).join('')}</select></div>
+<div class="field"><label>موعد التسليم المتوقع</label><input id="ordDelivery" type="datetime-local" value="${esc(o.delivery)}"></div>
+<div class="field"><label>خصم (ج.م)</label><input id="ordDiscount" type="number" min="0" value="${o.discount||0}"></div>
+<div class="field"><label>ضريبة %</label><input id="ordTax" type="number" min="0" max="100" value="${o.taxRate||0}"></div>
+</div>
+<div class="form-grid" style="margin-top:14px"><div class="field"><label>موعد الصيانة القادمة (اختياري)</label><input id="ordNextDate" type="date" value="${esc(o.nextService?.date||'')}"></div><div class="field"><label>عداد الصيانة القادمة كم (اختياري)</label><input id="ordNextKm" type="number" min="0" value="${esc(o.nextService?.km||'')}" placeholder="عداد الكيلومترات"></div></div>
+${o.approval?.status==='review'?`<div class="alert red" style="margin-top:14px">✋ العميل طلب مراجعة التكلفة قبل التنفيذ${o.approval.reviewAt?' في '+esc(o.approval.reviewAt.replace('T',' ')):''}.</div>`:o.approval?.status==='approved'?`<div class="alert green" style="margin-top:14px">✓ العميل وافق على التنفيذ${o.approval.at?' في '+esc(o.approval.at.replace('T',' ')):''}.</div>`:''}
+<h3 style="margin-top:24px">تقرير فحص نقاط السيارة</h3><div class="inspection-editor">${o.inspection.map((x,i)=>`<div class="card"><div class="field"><label>${esc(x.label)}</label><select id="inspStatus${i}">${INSPECTION_STATUSES.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="field" style="margin-top:10px"><label>ملاحظة الفحص</label><input id="inspNote${i}" value="${esc(x.note||'')}" placeholder="ملاحظة قصيرة"></div></div>`).join('')}</div>
+<button class="btn" style="margin-top:14px" onclick="saveOrderMeta('${o.id}')">حفظ الحالة والبيانات والفحص</button>
+<h3 style="margin-top:26px">بنود الخدمة وقطع الغيار</h3>
+${o.items.length?o.items.map((i,idx)=>`<div class="item-row"><span><b>${esc(i.name)}</b><br><small class="muted">${i.type==='part'?'قطعة غيار':'خدمة'}</small></span><span>× ${i.qty}</span><span>${money(i.price)}</span><b>${money(i.qty*i.price)}</b><button class="btn sm red" onclick="removeOrderItem('${o.id}',${idx})">حذف</button></div>`).join(''):'<div class="empty">لا توجد بنود بعد</div>'}
+<div class="totals"><div><span>الإجمالي قبل الخصم</span><b>${money(t.sub)}</b></div><div><span>الخصم</span><b>${money(t.disc)}</b></div><div><span>الضريبة</span><b>${money(t.tax)}</b></div><div class="grand"><span>الإجمالي النهائي</span><span>${money(t.total)}</span></div></div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h4>إضافة خدمة</h4><div class="field"><label>الخدمة</label><select id="addService">${SERVICES.map(s=>`<option value="${s.id}">${s.name} — ${money(s.price)}</option>`).join('')}</select></div><button class="btn ghost" style="margin-top:12px" onclick="addServiceItem('${o.id}')">إضافة الخدمة</button></div>
+<div class="card"><h4>إضافة قطعة من المخزون</h4><div class="form-grid" style="grid-template-columns:1fr 90px"><div class="field"><label>القطعة</label><select id="addPart">${state.parts.map(p=>`<option value="${p.id}">${esc(p.name)} — متاح ${p.qty} — ${money(p.price)}</option>`).join('')}</select></div><div class="field"><label>الكمية</label><input id="addPartQty" type="number" min="1" value="1"></div></div><button class="btn ghost" style="margin-top:12px" onclick="addPartItem('${o.id}')">إضافة وخصم من المخزون</button></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+${inv?`<button class="btn cyan" onclick="openInvoice('${inv.id}')">فتح الفاتورة ${inv.id}</button>`:`<button class="btn" onclick="createInvoice('${o.id}')">إنشاء فاتورة</button>`}
+<a class="btn green" target="_blank" rel="noopener" href="${waLink(o.phone,'أهلًا '+o.name+'، حالة سيارتك '+o.brand+' '+o.model+' الآن: '+o.status+'، والإجمالي الحالي '+money(t.total)+'، وموعد التسليم المتوقع '+o.delivery.replace('T',' '))}">إرسال تحديث واتساب</a>
+${o.status!=='ملغي'?`<button class="btn red" onclick="cancelOrder('${o.id}')">إلغاء الأمر وإرجاع القطع</button>`:''}
+</div>`)}
+function saveOrderMeta(id){const o=state.orders.find(x=>x.id===id),newStatus=$('ordStatus').value;
+if(o.status==='ملغي'&&newStatus!=='ملغي'&&!o.stockDeducted){
+ for(const i of o.items.filter(x=>x.type==='part')){const p=state.parts.find(x=>x.id===i.refId);if(!p||p.qty<i.qty)return toast('لا يوجد مخزون كافٍ لإعادة تفعيل الأمر: '+(p?p.name:i.name),true)}
+ o.items.filter(x=>x.type==='part').forEach(i=>state.parts.find(x=>x.id===i.refId).qty-=i.qty);o.stockDeducted=true}
+if(newStatus==='ملغي'&&o.status!=='ملغي'&&o.stockDeducted){o.items.filter(x=>x.type==='part').forEach(i=>{const p=state.parts.find(x=>x.id===i.refId);if(p)p.qty+=i.qty});o.stockDeducted=false}
+o.nextService={date:$('ordNextDate').value||'',km:$('ordNextKm').value?Math.max(0,+$('ordNextKm').value||0):''};o.inspection=o.inspection.map((x,i)=>({...x,status:$('inspStatus'+i).value,note:$('inspNote'+i).value.trim()}));o.status=newStatus;o.techId=$('ordTech').value;o.bay=$('ordBay').value;o.delivery=$('ordDelivery').value||o.delivery;o.discount=Math.max(0,+$('ordDiscount').value||0);o.taxRate=Math.min(100,Math.max(0,+$('ordTax').value||0));
+save();openOrder(id);toast('تم حفظ أمر الشغل، والحالة الجديدة: '+newStatus)}
+function addServiceItem(id){const o=state.orders.find(x=>x.id===id),sid=$('addService').value,name=serviceName(sid),price=servicePrice(sid);const ex=o.items.find(i=>i.type==='service'&&(i.serviceId===sid||(!i.serviceId&&i.name===name))&&Number(i.price)===Number(price));if(ex){ex.serviceId=sid;ex.qty+=1}else o.items.push({type:'service',serviceId:sid,name,qty:1,price});save();openOrder(id);toast(ex?'تمت زيادة كمية الخدمة إلى '+ex.qty:'تمت إضافة الخدمة')}
+function addPartItem(id){const o=state.orders.find(x=>x.id===id),p=state.parts.find(x=>x.id===$('addPart').value),qty=Math.max(1,+$('addPartQty').value||1);
+if(o.status==='ملغي')return toast('لا يمكن إضافة قطعة لأمر ملغي. أعد تفعيله أولًا',true);
+if(!p||p.qty<qty)return toast('المخزون المتاح غير كافٍ لهذه الكمية',true);
+p.qty-=qty;const ex=o.items.find(i=>i.type==='part'&&i.refId===p.id);if(ex)ex.qty+=qty;else o.items.push({type:'part',refId:p.id,name:p.name,qty,price:p.price});o.stockDeducted=true;save();openOrder(id);toast('تمت إضافة القطعة وخصمها من المخزون')}
+function removeOrderItem(id,idx){const o=state.orders.find(x=>x.id===id),item=o.items[idx];confirmBox('حذف بند','سيتم حذف «'+item.name+'» من أمر الشغل'+(item.type==='part'&&o.stockDeducted?' وإرجاع الكمية للمخزون':'')+'.','حذف البند',()=>{if(item.type==='part'&&o.stockDeducted){const p=state.parts.find(x=>x.id===item.refId);if(p)p.qty+=item.qty}o.items.splice(idx,1);save();openOrder(id);toast('تم حذف البند')})}
+function cancelOrder(id){confirmBox('إلغاء أمر الشغل','سيتم إلغاء الأمر وإرجاع كل قطع الغيار المخصومة إلى المخزون.','إلغاء الأمر',()=>{const o=state.orders.find(x=>x.id===id);if(o.stockDeducted){o.items.filter(i=>i.type==='part').forEach(i=>{const p=state.parts.find(x=>x.id===i.refId);if(p)p.qty+=i.qty});o.stockDeducted=false}o.status='ملغي';save();openOrder(id);toast('تم إلغاء الأمر وإرجاع القطع للمخزون')})}
+function createInvoice(orderId){const o=state.orders.find(x=>x.id===orderId);if(state.invoices.some(i=>i.orderId===orderId))return toast('توجد فاتورة لهذا الأمر بالفعل',true);const t=totals(o);
+const inv={id:uid('INV'),orderId,name:o.name,phone:o.phone,date:dOff(0),total:t.total,paid:0,nextService:{...normalizeNextService(o.nextService)},items:o.items.map(i=>({name:i.name,qty:i.qty,price:i.price})),discount:t.disc,tax:t.tax};
+state.invoices.unshift(inv);save();openInvoice(inv.id);toast('تم إنشاء الفاتورة '+inv.id)}
+</script>
+<script>
+function customersList(){const map=new Map();[...state.bookings,...state.orders].forEach(x=>{const key=x.phone+'|'+x.plate;if(!map.has(key))map.set(key,{name:x.name,phone:x.phone,brand:x.brand,model:x.model,year:x.year,plate:x.plate,bookings:0,orders:0,total:0});const c=map.get(key);if(x.id.startsWith('BK'))c.bookings++;else{c.orders++;c.total+=totals(x).total}});return[...map.values()]}
+function renderCustomers(){const rows=customersList().filter(c=>JSON.stringify(c).toLowerCase().includes(customerSearch.toLowerCase()));
+$('adminContent').innerHTML=`<div class="toolbar"><input placeholder="ابحث بالعميل أو الموبايل أو السيارة أو اللوحة" value="${esc(customerSearch)}" oninput="customerSearch=this.value;renderCustomers();this.focus();this.setSelectionRange(this.value.length,this.value.length)"></div>
+<div class="table-wrap"><table><thead><tr><th>العميل</th><th>السيارة</th><th>الحجوزات</th><th>أوامر الشغل</th><th>إجمالي الأعمال</th><th>إجراءات</th></tr></thead><tbody>
+${rows.length?rows.map(c=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${esc(c.phone)}</small></td><td>${esc(c.brand)} ${esc(c.model)} ${c.year}<br><small class="muted">${esc(c.plate)}</small></td><td>${c.bookings}</td><td>${c.orders}</td><td><b>${money(c.total)}</b></td><td><div class="actions"><button class="btn sm" onclick="customerHistory('${esc(c.phone)}','${esc(c.plate)}')">سجل السيارة</button><a class="btn sm green" target="_blank" rel="noopener" href="${waLink(c.phone,'أهلًا '+c.name+'، معاك '+branding.name+' بخصوص سيارتك '+c.brand+' '+c.model)}">واتساب</a></div></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty">لا يوجد عملاء مطابقون</div></td></tr>'}
+</tbody></table></div>`}
+function customerHistory(phone,plate){const bs=state.bookings.filter(b=>b.phone===phone&&b.plate===plate),os=state.orders.filter(o=>o.phone===phone&&o.plate===plate);
+openModal('سجل السيارة '+plate,`<h3>الحجوزات</h3>${bs.length?bs.map(b=>`<div class="item-row"><span><b>${b.id}</b> — ${serviceName(b.service)}</span><span>${b.date}</span><span>${b.time}</span>${statusPill(b.status)}<span></span></div>`).join(''):'<div class="empty">لا توجد حجوزات</div>'}
+<h3>أوامر الشغل والزيارات</h3>${os.length?os.map(o=>`<div class="item-row"><span><b>${o.id}</b> — ${serviceName(o.service)}<br><small class="muted">${o.items.map(i=>esc(i.name)).join('، ')}</small></span><span>${o.date}</span>${statusPill(o.status)}<b>${money(totals(o).total)}</b><button class="btn sm ghost" onclick="openOrder('${o.id}')">فتح</button></div>`).join(''):'<div class="empty">لا توجد أوامر شغل</div>'}`)}
+function renderParts(){const rows=state.parts.filter(p=>JSON.stringify(p).toLowerCase().includes(partSearch.toLowerCase()));window._filteredParts=rows;
+$('adminContent').innerHTML=`<div class="toolbar"><input placeholder="ابحث باسم القطعة أو الكود" value="${esc(partSearch)}" oninput="partSearch=this.value;renderParts();this.focus();this.setSelectionRange(this.value.length,this.value.length)"><button class="btn" onclick="partForm()">+ إضافة قطعة</button><button class="btn ghost" onclick="exportPartsCsv()">⬇ تصدير CSV</button></div>
+${state.parts.some(p=>p.qty<=p.min)?`<div class="alert red">⚠️ تنبيه مخزون منخفض: ${state.parts.filter(p=>p.qty<=p.min).map(p=>esc(p.name)+' ('+p.qty+')').join('، ')}</div>`:''}
+<div class="table-wrap"><table><thead><tr><th>القطعة</th><th>الكود</th><th>الكمية</th><th>حد التنبيه</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+${rows.length?rows.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.sku)}</td><td><b>${p.qty}</b></td><td>${p.min}</td><td>${money(p.price)}</td><td>${p.qty<=p.min?statusPill('غير مدفوعة').replace('غير مدفوعة','منخفض'):statusPill('مدفوعة').replace('مدفوعة','متاح')}</td><td><div class="actions"><button class="btn sm ghost" onclick="partForm('${p.id}')">تعديل</button><button class="btn sm red" onclick="deletePart('${p.id}')">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="7"><div class="empty">لا توجد قطع مطابقة</div></td></tr>'}
+</tbody></table></div>`}
+function partForm(id=''){const p=state.parts.find(x=>x.id===id)||{name:'',sku:'',qty:0,min:3,price:0};
+openModal(id?'تعديل قطعة غيار':'إضافة قطعة غيار',`<form onsubmit="savePart(event,'${id}')"><div class="form-grid">
+<div class="field wide"><label>اسم القطعة *</label><input id="partName" required value="${esc(p.name)}" placeholder="اسم القطعة"></div>
+<div class="field"><label>الكود *</label><input id="partSku" required value="${esc(p.sku)}" placeholder="كود القطعة"></div>
+<div class="field"><label>الكمية</label><input id="partQty" type="number" min="0" value="${p.qty}"></div>
+<div class="field"><label>حد التنبيه</label><input id="partMin" type="number" min="0" value="${p.min}"></div>
+<div class="field"><label>السعر</label><input id="partPrice" type="number" min="0" value="${p.price}"></div>
+</div><button class="btn" style="margin-top:16px">حفظ القطعة</button></form>`)}
+function savePart(e,id){e.preventDefault();const data={name:$('partName').value.trim(),sku:$('partSku').value.trim(),qty:Math.max(0,+$('partQty').value||0),min:Math.max(0,+$('partMin').value||0),price:Math.max(0,+$('partPrice').value||0)};
+if(id)Object.assign(state.parts.find(p=>p.id===id),data);else state.parts.unshift({id:uid('P'),...data});save();closeModal();showAdmin('parts');toast('تم حفظ قطعة الغيار')}
+function deletePart(id){const p=state.parts.find(x=>x.id===id);confirmBox('حذف قطعة','سيتم حذف «'+p.name+'» من المخزون التجريبي.','حذف القطعة',()=>{state.parts=state.parts.filter(x=>x.id!==id);save();showAdmin('parts');toast('تم حذف القطعة')})}
+function renderInvoices(){const rows=state.invoices.filter(i=>(invoiceFilter==='الكل'||invoiceStatus(i)===invoiceFilter)&&JSON.stringify(i).toLowerCase().includes(invoiceSearch.toLowerCase()));window._filteredInvoices=rows;
+$('adminContent').innerHTML=`<div class="toolbar"><input placeholder="ابحث برقم الفاتورة أو العميل أو الموبايل" value="${esc(invoiceSearch)}" oninput="invoiceSearch=this.value;renderInvoices();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+<select onchange="invoiceFilter=this.value;renderInvoices()">${['الكل','مدفوعة','جزئية','غير مدفوعة'].map(s=>`<option ${invoiceFilter===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn ghost" onclick="exportInvoicesCsv()">⬇ تصدير CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+${rows.length?rows.map(i=>`<tr><td><b>${i.id}</b><br><small class="muted">${i.date} • ${i.orderId}</small></td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.phone)}</small></td><td>${money(i.total)}</td><td>${money(i.paid)}</td><td><b>${money(Math.max(0,i.total-i.paid))}</b></td><td>${statusPill(invoiceStatus(i))}</td><td><div class="actions"><button class="btn sm" onclick="openInvoice('${i.id}')">فتح</button><button class="btn sm ghost" onclick="printInvoice('${i.id}')">طباعة</button></div></td></tr>`).join(''):'<tr><td colspan="7"><div class="empty">لا توجد فواتير مطابقة</div></td></tr>'}
+</tbody></table></div>`}
+function openInvoice(id){const i=state.invoices.find(x=>x.id===id);if(!i)return toast('الفاتورة غير موجودة',true);const remain=Math.max(0,i.total-i.paid);
+openModal('فاتورة '+i.id,`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>${esc(i.name)}</b><br><span class="muted">${esc(i.phone)} • أمر شغل ${i.orderId} • ${i.date}</span></div>${statusPill(invoiceStatus(i))}</div>
+<h3>البنود</h3>${i.items.map(x=>`<div class="item-row"><span>${esc(x.name)}</span><span>× ${x.qty}</span><span>${money(x.price)}</span><b>${money(x.qty*x.price)}</b><span></span></div>`).join('')}
+<div class="totals"><div><span>الخصم</span><b>${money(i.discount)}</b></div><div><span>الضريبة</span><b>${money(i.tax)}</b></div><div><span>الإجمالي</span><b>${money(i.total)}</b></div><div><span>المدفوع</span><b>${money(i.paid)}</b></div><div class="grand"><span>المتبقي</span><span>${money(remain)}</span></div></div>
+${remain>0?`<div class="form-grid" style="margin-top:18px"><div class="field"><label>مبلغ الدفعة</label><input id="payAmount" type="number" min="1" max="${remain}" value="${remain}"></div><div class="field"><label>طريقة الدفع (تسجيل فقط)</label><select id="payMethod"><option>كاش</option><option>بطاقة</option><option>تحويل</option></select></div></div><button class="btn green" style="margin-top:14px" onclick="payInvoice('${i.id}')">تسجيل الدفعة</button>`:'<div class="alert green" style="margin-top:16px">الفاتورة مدفوعة بالكامل.</div>'}
+<div class="next-service"><b>🔔 الصيانة القادمة</b><div class="form-grid" style="margin-top:12px"><div class="field"><label>الموعد (اختياري)</label><input id="invNextDate" type="date" value="${esc(i.nextService?.date||'')}"></div><div class="field"><label>العداد كم (اختياري)</label><input id="invNextKm" type="number" min="0" value="${esc(i.nextService?.km||'')}" placeholder="عداد الكيلومترات"></div></div><button class="btn sm ghost" style="margin-top:12px" onclick="saveInvoiceNext('${i.id}')">حفظ الصيانة القادمة</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" onclick="printInvoice('${i.id}')">🖨 طباعة الفاتورة</button><a class="btn green" target="_blank" rel="noopener" href="${waLink(i.phone,'أهلًا '+i.name+'، فاتورة صيانة سيارتك '+i.id+' إجماليها '+money(i.total)+' والمتبقي '+money(remain))}">إرسال ملخص واتساب</a></div>`)}
+function saveInvoiceNext(id){const i=state.invoices.find(x=>x.id===id);i.nextService={date:$('invNextDate').value||'',km:$('invNextKm').value?Math.max(0,+$('invNextKm').value||0):''};const o=state.orders.find(x=>x.id===i.orderId);if(o)o.nextService={...i.nextService};save();openInvoice(id);toast('تم حفظ موعد الصيانة القادمة')}
+function payInvoice(id){const i=state.invoices.find(x=>x.id===id),amount=+$('payAmount').value,remain=i.total-i.paid;
+if(!(amount>0)||amount>remain)return toast('ادخل مبلغًا صحيحًا لا يتجاوز المتبقي',true);i.paid+=amount;save();openInvoice(id);toast('تم تسجيل دفعة '+money(amount)+' — الحالة: '+invoiceStatus(i))}
+function printInvoice(id){const i=state.invoices.find(x=>x.id===id);$('printArea').innerHTML=`<div class="print-head"><div><h1 style="margin:0">${esc(branding.name)}</h1><p>${esc(branding.tagline)}<br>واتساب المركز: ${esc(branding.whatsapp)}<br>فاتورة صيانة — نموذج تجريبي ببيانات وهمية</p></div><div><b>${i.id}</b><br>${i.date}<br>أمر شغل ${i.orderId}</div></div>
+<p><b>العميل:</b> ${esc(i.name)} &nbsp; <b>الموبايل:</b> ${esc(i.phone)}</p>
+<table class="print-table"><thead><tr><th>البند</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${i.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td></tr>`).join('')}</tbody></table>
+<div class="print-total">الخصم: ${money(i.discount)}<br>الضريبة: ${money(i.tax)}<br><b>الإجمالي: ${money(i.total)}</b><br>المدفوع: ${money(i.paid)}<br><b>المتبقي: ${money(Math.max(0,i.total-i.paid))}</b></div>${nextServiceText(i.nextService)?`<p><b>تذكير الصيانة القادمة:</b> ${esc(nextServiceText(i.nextService))}</p>`:''}<p>شكرًا لثقتكم — هذه فاتورة من نموذج تجريبي.</p>`;window.print()}
+function renderTechs(){$('adminContent').innerHTML=`<div class="grid2">${state.techs.map(t=>{const current=state.orders.filter(o=>o.techId===t.id&&!['تم التسليم','ملغي'].includes(o.status));const done=state.orders.filter(o=>o.techId===t.id&&o.status==='تم التسليم');const revenue=done.reduce((s,o)=>s+totals(o).total,0);const busy=current.length>0;
+return `<div class="card"><div style="display:flex;justify-content:space-between;gap:12px"><div><h3 style="margin:0">${esc(t.name)}</h3><p class="muted">${esc(t.specialty)}</p></div>${statusPill(!t.available?'ملغي':busy?'جزئية':'مدفوعة').replace(!t.available?'ملغي':busy?'جزئية':'مدفوعة',!t.available?'غير متاح':busy?'مشغول':'متاح')}</div>
+<div class="live-grid"><div class="live-box"><b>${current.length}</b><span>أوامر حالية</span></div><div class="live-box"><b>${done.length}</b><span>أوامر منجزة</span></div><div class="live-box"><b style="font-size:16px">${money(revenue)}</b><span>إيراد منجز تقريبي</span></div></div>
+${current.length?current.map(o=>`<div class="item-row"><span><b>${o.id}</b> — ${esc(o.brand)} ${esc(o.model)}</span><span>${statusPill(o.status)}</span><b>${money(totals(o).total)}</b><button class="btn sm ghost" onclick="openOrder('${o.id}')">فتح</button></div>`).join(''):'<div class="empty">لا توجد أوامر حالية</div>'}
+<button class="btn ${t.available?'red':'green'}" style="margin-top:14px" onclick="toggleTech('${t.id}')">${t.available?'تعيين غير متاح':'تعيين متاح'}</button></div>`}).join('')}</div>`}
+function toggleTech(id){const t=state.techs.find(x=>x.id===id);t.available=!t.available;save();showAdmin('techs');toast(t.name+' الآن '+(t.available?'متاح':'غير متاح'))}
+function bar(label,value,max){return `<div class="bar-row"><span>${esc(label)}</span><div class="bar"><i style="width:${max?Math.max(4,value/max*100):0}%"></i></div><b>${value}</b></div>`}
+function renderReports(){const revenue=state.invoices.reduce((s,i)=>s+i.paid,0),invoiced=state.invoices.reduce((s,i)=>s+i.total,0),due=invoiced-revenue;
+const byStatus=ORDER_STATUSES.map(s=>[s,state.orders.filter(o=>o.status===s).length]);const maxStatus=Math.max(...byStatus.map(x=>x[1]),1);
+const byService=SERVICES.map(s=>[s.name,state.orders.filter(o=>o.service===s.id).length+state.bookings.filter(b=>b.service===s.id).length]).sort((a,b)=>b[1]-a[1]);const maxService=Math.max(...byService.map(x=>x[1]),1);
+const low=state.parts.filter(p=>p.qty<=p.min);
+$('adminContent').innerHTML=`<div class="kpis"><div class="kpi"><span>إجمالي الفواتير</span><b>${money(invoiced)}</b></div><div class="kpi"><span>المحصل فعليًا</span><b>${money(revenue)}</b></div><div class="kpi"><span>المتبقي</span><b>${money(due)}</b></div><div class="kpi"><span>قيمة المخزون</span><b>${money(state.parts.reduce((s,p)=>s+p.qty*p.price,0))}</b></div></div>
+<div class="grid2"><div class="card"><h3>أوامر الشغل حسب الحالة</h3>${byStatus.map(([s,n])=>bar(s,n,maxStatus)).join('')}</div>
+<div class="card"><h3>الخدمات الأكثر طلبًا</h3>${byService.map(([s,n])=>bar(s,n,maxService)).join('')}</div>
+<div class="card"><h3>أداء الفنيين</h3>${state.techs.map(t=>{const done=state.orders.filter(o=>o.techId===t.id&&o.status==='تم التسليم');return bar(t.name,done.length,Math.max(1,...state.techs.map(x=>state.orders.filter(o=>o.techId===x.id&&o.status==='تم التسليم').length)))}).join('')}</div>
+<div class="card"><h3>مخزون يحتاج طلب</h3>${low.length?low.map(p=>`<div class="alert red"><b>${esc(p.name)}</b> — المتاح ${p.qty} وحد التنبيه ${p.min}<br><button class="btn sm ghost" style="margin-top:8px" onclick="partForm('${p.id}')">تعديل الكمية</button></div>`).join(''):'<div class="empty">لا توجد قطع منخفضة</div>'}</div></div>`}
+load();loadBranding();applyTheme(currentTheme());renderServices();renderHero();decorateTables();new MutationObserver(()=>decorateTables($('adminContent'))).observe($('adminContent'),{childList:true,subtree:true});
+</script>
+</body>
+</html>
